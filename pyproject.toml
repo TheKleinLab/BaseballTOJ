@@ -1,0 +1,17 @@
+[project]
+name = "BaseballTOJ"
+version = "1.1"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "klibs @ https://github.com/a-hurst/klibs/releases/download/0.7.8b2/klibs-0.7.8b2.tar.gz",
+    "imageio",
+    "imageio-ffmpeg",
+]
+
+[dependency-groups]
+dev = [
+    "pylint",
+]
+
+[tool.uv]
+preview-features = ["centralized-project-envs"]
