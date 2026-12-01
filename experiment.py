@@ -211,14 +211,12 @@ class BaseballTOJ(klibs.Experiment):
 			x = str(int(x * 2) + (2 * self.scene_frames_cut)).zfill(8)
 			path = os.path.join(self.scene_path, "{0}.jpg".format(x))
 			surface = NumpySurface(path)
-			surface.prerender()
 			self.scene_frames.append(surface)
 
 		for x in range(1, 25):
 			x = str(x).zfill(2)
 			path = os.path.join(self.ball_frames_path, "{0}.png".format(x))
 			surface = NumpySurface(path)
-			surface.prerender()
 			self.ball_frames.append(surface)
 
 		self.ball_frame_count = int(abs(math.ceil((self.ball_initial_x - self.ball_vanish_line) / self.ball_speed)))
@@ -429,8 +427,7 @@ class BaseballTOJ(klibs.Experiment):
 					pos[1] -= int((P.screen_y - self.wheel.height) / 2)
 					clicked_px_color = self.wheel.get_pixel_value(pos)
 					if type(clicked_px_color) is not bool:
-						clicked_px_color = clicked_px_color.tolist()
-						color_choice = (clicked_px_color[0], clicked_px_color[1], clicked_px_color[2], 255)
+						color_choice = tuple([int(i) for i in clicked_px_color[:3]])
 						if color_choice in self.color_list:
 							self.color_response = str(color_choice)
 							probe_index = self.color_list.index(self.probe_color)
