@@ -40,7 +40,8 @@ saccadic_motion_threshold = 0.15
 multi_session_project = False
 trials_per_block = 120
 blocks_per_experiment = 4
-table_defaults = {} 
+conditions = ["glove-first", "base-first"]
+default_condition = "glove-first"
 
 #########################################
 # Development Mode Settings
@@ -62,4 +63,3 @@ datafile_ext = ".txt"
 #########################################
 # PROJECT-SPECIFIC VARS
 #########################################
-first_bias = "glove" # "base"

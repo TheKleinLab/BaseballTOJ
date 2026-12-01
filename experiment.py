@@ -188,12 +188,13 @@ class BaseballTOJ(klibs.Experiment):
 
 		# Determine probe bias for block and generate list of probe locs accordingly
 		
+		first_bias = P.condition.replace("-first", "")
 		if P.block_number % 2 == 1: # alternate bias location every block
-			self.probe_bias = P.first_bias
-			nonbiased_loc = GLOVE if P.first_bias == BASE else BASE
+			self.probe_bias = first_bias
+			nonbiased_loc = GLOVE if first_bias == BASE else BASE
 		else:
-			self.probe_bias = GLOVE if P.first_bias == BASE else BASE
-			nonbiased_loc = P.first_bias
+			self.probe_bias = GLOVE if first_bias == BASE else BASE
+			nonbiased_loc = first_bias
 		loc_list = [self.probe_bias]*4 + [nonbiased_loc]
 		probe_trials_per_block = P.trials_per_block//3 # probes are only on 1/3 of trials
 		self.probe_locs = loc_list * int(probe_trials_per_block/float(len(loc_list))+1)

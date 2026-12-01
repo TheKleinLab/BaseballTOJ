@@ -42,8 +42,16 @@ replacing `[screensize]` with the diagonal size of your display in inches (e.g. 
 
 #### Optional Settings
 
-The experiment program allows you to specify which probe location (glove or base) attention should be biased towards first. To set the first probe bias, you can open the experiment's parameters file (`ExpAssets/Config/BaseballTOJ_params.py`) and set the value of the variable `first_bias` to either "glove" or "base". By default, the first block's probe bias is to the glove location.
- 
+The experiment program allows you to specify which probe location (glove or base) attention should be biased towards first.
+
+To choose which bias to use first for a given participant, launch the experiment with the `--condition` or `-c` flag, followed by either `glove-first` or `base-first`. For example, if you wanted to run the task with attention biased to the base first on a computer with a 19-inch monitor, you would run 
+
+```
+klibs run 19 --condition base-first
+```
+
+If no condition is manually specified, the experiment program defaults to biasing attention to the glove first.
+
 
 ### Exporting Data
 
