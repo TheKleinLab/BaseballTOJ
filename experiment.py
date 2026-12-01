@@ -3,9 +3,10 @@ __author__ = "Jon Mulle"
 # Import required KLibs classes and functions
 
 import klibs
-from klibs.KLConstants import RC_COLORSELECT, RC_KEYPRESS
+from klibs.KLConstants import RC_COLORSELECT, RC_KEYPRESS, TK_S
 from klibs import P
-from klibs.KLUtilities import *
+from klibs.KLUtilities import deg_to_px, hide_mouse_cursor
+from klibs.KLEventQueue import flush
 from klibs.KLUserInterface import any_key, ui_request
 from klibs.KLGraphics import fill, blit, flip, clear
 from klibs.KLGraphics.KLNumpySurface import NumpySurface
