@@ -9,7 +9,7 @@
         {
             "title": "name",
             "database_field": "userhash",
-            "query": "What is your full name, banner number or e-mail address? \nYour answer will be encrypted and cannot be read later.",
+            "query": "What is your full name, banner number or e-mail address?\nYour answer will be encrypted and cannot be read later.",
             "accepted": null,
             "allow_null": false,
             "format": {
@@ -49,6 +49,7 @@
             "database_field": "handedness",
             "query": "Are you right-handed, left-handed, or ambidextrous? \nAnswer with (r)ight, (l)eft, or (a)mbidextrous",
             "accepted": ["r", "l", "a"],
+            "allow_null": false,
             "format": {
                 "type": "str",
                 "styles": "default",
